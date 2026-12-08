@@ -1,0 +1,6 @@
+openapi: 3.1.0
+info:
+  title: Bad - deprecated without sunset
+  version: 1.2.3
+  x-deprecated: '2030-01-01'
+paths: {}

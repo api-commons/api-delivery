@@ -1,0 +1,7 @@
+openapi: 3.1.0
+info:
+  title: Bad - date formats
+  version: 1.2.3
+  x-deprecated: '01-01-2027'
+  x-sunset: '2027-13-40'
+paths: {}

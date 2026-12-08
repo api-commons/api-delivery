@@ -1,0 +1,7 @@
+openapi: 3.1.0
+info:
+  title: Control - extensions outside info
+  version: 1.2.3
+x-deprecated: 'not-a-date'
+x-sunset: 'nope'
+paths: {}

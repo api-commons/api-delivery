@@ -1,0 +1,61 @@
+# API lifecycle ruleset (x-deprecated / x-sunset in the OpenAPI info object)
+#
+# Field semantics follow the developer.overheid.nl API register documentation
+# ("Versionering & lifecycle"):
+#   https://github.com/developer-overheid-nl/don-register-site/blob/main/apps/api-register/src/pages/apis/toevoegen.md
+#   x-deprecated: date (YYYY-mm-dd) from which the API is no longer supported.
+#   x-sunset:     date (YYYY-mm-dd) from which the API is taken offline.
+#   The two may be used together or separately.
+#
+# Spectral ruleset format, BUILT-IN FUNCTIONS ONLY, so it runs unchanged under
+# OpenLint and Spectral. Two checks that need a custom function (sunset not
+# before deprecated; sunset already in the past) live in
+# api-lifecycle-strict.yaml, which extends this file.
+#
+# An API Commons building block. Apache-2.0.
+
+formats:
+  - oas3
+
+rules:
+  lifecycle-deprecated-date-format:
+    description: info.x-deprecated, when present, must be an RFC 3339 full-date (YYYY-MM-DD).
+    message: "info.x-deprecated must be an RFC 3339 full-date (YYYY-MM-DD): {{error}}"
+    severity: error
+    given: $.info
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          properties:
+            x-deprecated:
+              type: string
+              pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+
+  lifecycle-sunset-date-format:
+    description: info.x-sunset, when present, must be an RFC 3339 full-date (YYYY-MM-DD).
+    message: "info.x-sunset must be an RFC 3339 full-date (YYYY-MM-DD): {{error}}"
+    severity: error
+    given: $.info
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          properties:
+            x-sunset:
+              type: string
+              pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+
+  lifecycle-deprecated-declares-sunset:
+    description: A deprecated API should say when it will be taken offline (info.x-sunset).
+    message: info.x-deprecated is set but info.x-sunset is not; consumers cannot plan the migration.
+    severity: warn
+    given: $.info
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          if:
+            required: [x-deprecated]
+          then:
+            required: [x-sunset]

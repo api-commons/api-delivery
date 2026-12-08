@@ -1,0 +1,419 @@
+{
+  "title": "A blueprint for delivering and governing government APIs",
+  "version": "0.1",
+  "date": "2026-12-07",
+  "reference": {
+    "name": "developer.overheid.nl",
+    "operator": "Geonovum",
+    "presenter": "Dimitri van Hees (Geonovum; former product owner of developer.overheid.nl)",
+    "talk": "From Prompt to Production: A Compliant-by-Design Toolchain for Government APIs, FOST Paris / apidays Paris, 2026-12-03",
+    "deck": "https://dvh.github.io/slideshows/20261203-fost/",
+    "source": "https://github.com/developer-overheid-nl",
+    "disclaimer": "Generalises developer.overheid.nl's public work; does not speak for Geonovum, Logius, Forum Standaardisatie or the Dutch government."
+  },
+  "pairs_with": {
+    "name": "Government API Authorization Blueprint",
+    "url": "https://github.com/api-commons/api-authorization/blob/main/blueprint.json",
+    "scope": "authorization"
+  },
+  "principles": [
+    "mandatory-open-standards",
+    "pick-one-answer",
+    "open-source-by-default",
+    "everything-machine-readable",
+    "tools-in-the-loop",
+    "executable-rules",
+    "publish-to-registers",
+    "build-once-fork"
+  ],
+  "mandatory_standards": [
+    {
+      "name": "OpenAPI Specification 3.1",
+      "status": "comply-or-explain",
+      "effective": "2027-01-01",
+      "url": "https://www.forumstandaardisatie.nl/open-standaarden/openapi-specification"
+    },
+    {
+      "name": "NLGov REST API Design Rules",
+      "status": "mandatory",
+      "url": "https://www.forumstandaardisatie.nl/open-standaarden/rest-api-design-rules",
+      "spec": "https://logius-standaarden.github.io/API-Design-Rules/"
+    },
+    {
+      "name": "publiccode.yml",
+      "status": "candidate (unconfirmed)",
+      "url": "https://yml.publiccode.tools"
+    },
+    {
+      "name": "WCAG",
+      "status": "mandatory",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+    },
+    {
+      "name": "Schema Design Rules",
+      "status": "work in progress"
+    }
+  ],
+  "stages": [
+    {
+      "id": "mandate",
+      "tools": [
+        {
+          "name": "Forum Standaardisatie list",
+          "url": "https://www.forumstandaardisatie.nl/open-standaarden"
+        },
+        {
+          "name": "NLGov ADR",
+          "url": "https://github.com/Logius-standaarden/API-Design-Rules"
+        }
+      ],
+      "generic": [
+        "national standards body list",
+        "adapted API design guide"
+      ]
+    },
+    {
+      "id": "design",
+      "tools": [
+        {
+          "name": "skills-marketplace",
+          "url": "https://github.com/developer-overheid-nl/skills-marketplace"
+        },
+        {
+          "name": "input syntax",
+          "url": "https://github.com/developer-overheid-nl/oas-generator/blob/main/src/specs/gen/schema.json"
+        },
+        {
+          "name": "Schema register",
+          "url": "https://schemas.developer.overheid.nl"
+        }
+      ],
+      "generic": [
+        "agent skills",
+        "TypeSpec",
+        "JSON Schema registry"
+      ]
+    },
+    {
+      "id": "generate-contract",
+      "tools": [
+        {
+          "name": "OAS Generator",
+          "url": "https://github.com/developer-overheid-nl/oas-generator",
+          "cli": "npx github:developer-overheid-nl/oas-generator input.yaml -o openapi.json"
+        },
+        {
+          "name": "static components",
+          "url": "https://static.developer.overheid.nl"
+        }
+      ],
+      "generic": [
+        "TypeSpec",
+        "Smithy",
+        "shared common.yaml"
+      ]
+    },
+    {
+      "id": "validate",
+      "tools": [
+        {
+          "name": "DON Checker",
+          "url": "https://github.com/developer-overheid-nl/don-checker",
+          "cli": "npx @developer-overheid-nl/don-checker validate --standard adr --input openapi.json"
+        },
+        {
+          "name": "adr-rulesets",
+          "url": "https://github.com/developer-overheid-nl/adr-rulesets"
+        },
+        {
+          "name": "Geonovum standards-checker",
+          "url": "https://github.com/Geonovum/standards-checker"
+        },
+        {
+          "name": "OpenLint",
+          "url": "https://openlint.org"
+        }
+      ],
+      "generic": [
+        "OpenLint",
+        "Spectral",
+        "Redocly CLI",
+        "Vacuum"
+      ]
+    },
+    {
+      "id": "generate-code",
+      "tools": [
+        {
+          "name": "codegen-templates",
+          "url": "https://github.com/developer-overheid-nl/codegen-templates",
+          "languages": [
+            "nodejs-express",
+            "nestjs-fastify",
+            "go-gin",
+            "java-spring-boot",
+            "rust-axum",
+            "python-fastapi"
+          ]
+        },
+        {
+          "name": "OpenAPI Generator",
+          "url": "https://github.com/OpenAPITools/openapi-generator"
+        }
+      ],
+      "generic": [
+        "OpenAPI Generator custom templates",
+        "oapi-codegen",
+        "Kiota"
+      ]
+    },
+    {
+      "id": "document",
+      "tools": [
+        {
+          "name": "Repo Docs Generator",
+          "url": "https://github.com/developer-overheid-nl/repo-docs-generator",
+          "cli": "npx github:developer-overheid-nl/repo-docs-generator input.json -o ."
+        },
+        {
+          "name": "DON Checker publiccode",
+          "cli": "npx @developer-overheid-nl/don-checker@latest validate --standard publiccode --version 0.7 --input publiccode.yml"
+        },
+        {
+          "name": "ORT config",
+          "url": "https://github.com/developer-overheid-nl/ort-config"
+        }
+      ],
+      "generic": [
+        "repository templates",
+        "REUSE",
+        "ORT"
+      ]
+    },
+    {
+      "id": "publish-register",
+      "tools": [
+        {
+          "name": "API register",
+          "url": "https://apis.developer.overheid.nl",
+          "repo": "https://github.com/developer-overheid-nl/don-api-register"
+        },
+        {
+          "name": "OSS register",
+          "url": "https://oss.developer.overheid.nl",
+          "repo": "https://github.com/developer-overheid-nl/don-oss-register"
+        },
+        {
+          "name": "don-crawler",
+          "url": "https://github.com/developer-overheid-nl/don-crawler"
+        }
+      ],
+      "generic": [
+        "APIs.json",
+        "Backstage catalog",
+        "EU OSS catalogue"
+      ]
+    },
+    {
+      "id": "discover",
+      "tools": [
+        {
+          "name": "Knowledge base",
+          "url": "https://developer.overheid.nl",
+          "repo": "https://github.com/developer-overheid-nl/don-site"
+        },
+        {
+          "name": "llms.txt",
+          "url": "https://developer.overheid.nl/llms.txt"
+        },
+        {
+          "name": "register-site-template",
+          "url": "https://github.com/developer-overheid-nl/register-site-template"
+        }
+      ],
+      "generic": [
+        "static docs with markdown twins",
+        "APIs.io"
+      ]
+    },
+    {
+      "id": "operate-deprecate",
+      "tools": [
+        {
+          "name": "x-deprecated / x-sunset",
+          "url": "https://github.com/developer-overheid-nl/don-register-site/blob/main/apps/api-register/src/pages/apis/toevoegen.md",
+          "statuses": [
+            "active",
+            "deprecated",
+            "sunset",
+            "retired"
+          ]
+        }
+      ],
+      "generic": [
+        "Deprecation header (RFC 9745)",
+        "Sunset header (RFC 8594)"
+      ]
+    }
+  ],
+  "registers": [
+    {
+      "id": "api",
+      "url": "https://apis.developer.overheid.nl",
+      "source_artifact": "OpenAPI document",
+      "required": [
+        "organisation",
+        "oas_url",
+        "title",
+        "description",
+        "version",
+        "oas_version",
+        "security_schemes",
+        "contact",
+        "lifecycle_status",
+        "deprecated_date",
+        "sunset_date",
+        "ruleset_results",
+        "source_repo"
+      ]
+    },
+    {
+      "id": "schema",
+      "url": "https://schemas.developer.overheid.nl",
+      "status": "beta",
+      "source_artifact": "JSON Schema",
+      "required": [
+        "$id",
+        "title",
+        "description",
+        "examples",
+        "owner",
+        "version",
+        "dependencies",
+        "health_score"
+      ],
+      "optional": [
+        "x-jsonld-type",
+        "x-unit",
+        "sensitive"
+      ]
+    },
+    {
+      "id": "open-source",
+      "url": "https://oss.developer.overheid.nl",
+      "source_artifact": "publiccode.yml",
+      "required": [
+        "name",
+        "url",
+        "license",
+        "developmentStatus",
+        "softwareType",
+        "maintenance",
+        "publisher"
+      ]
+    },
+    {
+      "id": "skills",
+      "url": null,
+      "status": "unconfirmed (not public 2026-12-07)",
+      "interim": "https://github.com/developer-overheid-nl/skills-marketplace",
+      "source_artifact": "skill/plugin manifest",
+      "required": [
+        "name",
+        "description",
+        "tools_called",
+        "standards_encoded",
+        "owner",
+        "status",
+        "supported_agents",
+        "license"
+      ]
+    }
+  ],
+  "agents": {
+    "skills": "https://github.com/developer-overheid-nl/skills-marketplace",
+    "llms_txt": "https://developer.overheid.nl/llms.txt",
+    "markdown_twins": true,
+    "mcp": "none found; skills preferred",
+    "loop": [
+      "skill",
+      "input",
+      "generator",
+      "validator (iterate to exit 0)",
+      "code templates",
+      "repo docs",
+      "validator",
+      "register"
+    ]
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "Mandate",
+      "exit": "standards listed with dates; rules published with ids"
+    },
+    {
+      "id": 2,
+      "name": "Executable rules",
+      "exit": "every testable rule is a lint rule; validator non-zero on error; used in CI"
+    },
+    {
+      "id": 3,
+      "name": "Registers",
+      "exit": "agencies register via API; lifecycle status shown"
+    },
+    {
+      "id": 4,
+      "name": "Generators",
+      "exit": "input file to compliant registered service with published tools only"
+    },
+    {
+      "id": 5,
+      "name": "Agents",
+      "exit": "agent following the skill passes the validator without human rule fixes"
+    },
+    {
+      "id": 6,
+      "name": "Schemas",
+      "exit": "shared schemas $ref'd from registered APIs"
+    },
+    {
+      "id": 7,
+      "name": "Measure",
+      "exit": "adoption and time-to-first-compliant-API published"
+    }
+  ],
+  "checklist": [
+    "OpenAPI 3.1 mandatory on an official list with a date",
+    "design rules published with stable ids and versions",
+    "rules as OpenLint/Spectral-format rulesets per version",
+    "one validator, web + CLI, non-zero exit",
+    "shared OpenAPI components at a stable URL",
+    "input format + OAS generator",
+    "rule-compliant server code templates",
+    "repo docs generator incl. publiccode.yml",
+    "publiccode.yml validated in CI",
+    "API register requires OAS URL and shows lifecycle",
+    "lifecycle dates in contract and runtime headers",
+    "OSS register fed by publiccode.yml crawler",
+    "schema register with design rules and health score",
+    "skills published pointing at CLIs",
+    "docs with markdown twins and llms.txt",
+    "register writes limited to verified public bodies",
+    "every repo open source with a LICENSE file",
+    "linter dependency maintained and pinned",
+    "adoption metrics published"
+  ],
+  "unsolved": [
+    "adoption mandate",
+    "metrics",
+    "steward funding",
+    "lifecycle not standard in OpenAPI",
+    "schema design rules not a standard",
+    "skills register not public",
+    "publiccode.yml not mandatory",
+    "non-technical rules not automatable",
+    "missing LICENSE files in some repos",
+    "many code flavours"
+  ]
+}

@@ -1,0 +1,29 @@
+# Strict lifecycle ruleset: everything in api-lifecycle.yaml, plus two checks
+# that cannot be expressed with built-in functions (comparing two fields, and
+# comparing a field with today's date). Uses one custom function in functions/.
+# An API Commons building block. Apache-2.0.
+
+extends:
+  - ./api-lifecycle.yaml
+functionsDir: ./functions
+functions:
+  - lifecycleDates
+
+rules:
+  lifecycle-sunset-not-before-deprecated:
+    description: info.x-sunset must not be earlier than info.x-deprecated (support ends before the API goes offline).
+    severity: error
+    given: $.info
+    then:
+      function: lifecycleDates
+      functionOptions:
+        check: order
+
+  lifecycle-sunset-in-past:
+    description: info.x-sunset is in the past, so the API register will show it as retired. Remove it from service or correct the date.
+    severity: info
+    given: $.info
+    then:
+      function: lifecycleDates
+      functionOptions:
+        check: past

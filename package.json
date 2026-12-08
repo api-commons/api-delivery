@@ -1,0 +1,24 @@
+{
+  "name": "@api-common/api-delivery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lifecycle ruleset (x-deprecated / x-sunset) and blueprint for delivering and governing government APIs, generalised from developer.overheid.nl. An API Commons building block.",
+  "type": "module",
+  "license": "Apache-2.0 AND CC-BY-NC-SA-4.0",
+  "author": "API Evangelist (https://apievangelist.com)",
+  "homepage": "https://github.com/api-commons/api-delivery",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/api-commons/api-delivery.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "lint": "openlint lint -r rulesets/api-lifecycle.yaml",
+    "test": "node scripts/test-ruleset.mjs"
+  },
+  "devDependencies": {
+    "openlint": "^1.0.0"
+  }
+}
