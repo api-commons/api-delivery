@@ -13,7 +13,7 @@
   },
   "pairs_with": {
     "name": "Government API Authorization Blueprint",
-    "url": "https://github.com/api-commons/api-authorization/blob/main/blueprint.json",
+    "url": "https://github.com/api-commons/api-authorization/blob/master/blueprint.json",
     "scope": "authorization"
   },
   "principles": [

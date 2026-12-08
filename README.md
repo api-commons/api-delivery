@@ -21,7 +21,7 @@ This repository generalises the public work of the Dutch government developer po
 
 ## Sibling: authorization
 
-Delivery and governance is one half. The other is authorization: how clients are onboarded once and how calls between agencies are authorised. See **[api-commons/api-authorization](https://github.com/api-commons/api-authorization)** and its [Government API Authorization Blueprint](https://github.com/api-commons/api-authorization/blob/main/BLUEPRINT.md), generalised from Germany's FAAI. The two meet in the design rules, the API register record and the agents section of each blueprint.
+Delivery and governance is one half. The other is authorization: how clients are onboarded once and how calls between agencies are authorised. See **[api-commons/api-authorization](https://github.com/api-commons/api-authorization)** and its [Government API Authorization Blueprint](https://github.com/api-commons/api-authorization/blob/master/BLUEPRINT.md), generalised from Germany's FAAI. The two meet in the design rules, the API register record and the agents section of each blueprint.
 
 ## On OpenLint
 
@@ -37,8 +37,8 @@ Credit to **Dimitri van Hees** (Geonovum; former product owner of developer.over
 
 Two licenses, by kind of thing:
 
-- **Code and rulesets**, the rulesets, custom function, fixtures, test harness and packaging, are **[Apache-2.0](LICENSE)**.
-- **Prose and documentation**, this README, BLUEPRINT.md, blueprint.json, TOOLS.md and rulesets/README.md, are **[CC BY-NC-SA 4.0](LICENSE-DOCS)** (Attribution-NonCommercial-ShareAlike).
+- **Artifacts and prose**, the rulesets, fixtures, blueprint, blueprint.json, TOOLS.md and the READMEs, are **[CC BY-NC-SA 4.0](LICENSE)** (Attribution-NonCommercial-ShareAlike).
+- **Code**, the custom function, test harness and packaging, is **[Apache-2.0](LICENSE-CODE)**.
 
 The tools described in TOOLS.md belong to their owners under their own licences (mostly EUPL-1.2).
 

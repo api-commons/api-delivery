@@ -122,7 +122,7 @@ Rules for all registers: write access for verified public bodies only (the Dutch
 
 ## 10. How this pairs with the authorization blueprint
 
-This blueprint covers **delivery and governance**: how an API is designed, checked, built, documented, registered and retired. The [Government API Authorization Blueprint](https://github.com/api-commons/api-authorization/blob/main/BLUEPRINT.md) (generalised from Germany's FAAI) covers **authorization**: how clients are onboarded once and how calls across agencies are authorised. They meet at three points:
+This blueprint covers **delivery and governance**: how an API is designed, checked, built, documented, registered and retired. The [Government API Authorization Blueprint](https://github.com/api-commons/api-authorization/blob/master/BLUEPRINT.md) (generalised from Germany's FAAI) covers **authorization**: how clients are onboarded once and how calls across agencies are authorised. They meet at three points:
 
 1. The **design rules** should include the authorization profile's rules (security schemes, scopes), and the same validator should run both rulesets.
 2. The **API register** record should carry the security metadata the authorization blueprint requires, so clients can discover how to onboard.
